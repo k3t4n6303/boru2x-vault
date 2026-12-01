@@ -64,11 +64,18 @@ button,input,select{font:inherit;color:inherit}
 
 /* Glossy Glass Surface */
 .glass{
-  background:var(--glass);
-  backdrop-filter:blur(22px) saturate(160%);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),var(--glass);
+  backdrop-filter:blur(24px) saturate(175%);
+  -webkit-backdrop-filter:blur(24px) saturate(175%);
   border:1px solid var(--spec);
-  box-shadow:inset 0 1px 0 var(--spec-top),var(--shadow);
+  box-shadow:inset 0 1px 0 var(--spec-top),inset 0 -1px 0 rgba(0,0,0,.22),var(--shadow);
+}
+html[data-theme="frost"] .glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.45)),var(--glass);
+}
+.disclaimer-bar{
+  margin-top:28px;padding:12px 16px;border-radius:14px;text-align:center;
+  font-size:12px;color:var(--mute);line-height:1.5;
 }
 
 /* Layout */
@@ -267,6 +274,9 @@ dialog::backdrop{background:rgba(4,2,10,.78);backdrop-filter:blur(8px)}
     </div>
 
     <div id="content"></div>
+    <footer class="glass disclaimer-bar">
+      This is a fan-made game. We do not own any of the anime characters or artworks. All rights belong to their respective owners.
+    </footer>
   </main>
 </div>
 
@@ -403,7 +413,7 @@ function render(){
       ["Epic", "3★", "5%", "650 – 1,000", "2,000 Chakra", "Strong fighters & quest crate drops."],
       ["Legendary", "4★", "0.5%", "1,000 – 1,600", "3,000 Chakra", "High-power mains & boss crate drops."],
       ["Mythic", "5★", "0.1%", "1,600 – 2,500", "8,999 Chakra", "Top-tier pullable anime & Pokémon legends."],
-      ["Ultimate", "👑", "Pity (10,000+)", "4,600 – 4,900", "Trade / Market Only", "445+ awakened forms. Cannot be sold via Bsell!"]
+      ["Ultimate", "👑", "Every 22,222 pulls", "4,600 – 4,900", "Trade / Market Only", "445+ awakened forms. Cannot be sold via Bsell!"]
     ];
     el("content").innerHTML = `<div class="info-grid">${rars.map(([n,st,dr,pw,sv,ds])=>`
       <div class="glass info-box" onclick="if('${n}'!=='Ultimate'){S.cat='all';S.rarity='${n}';S.page=1;syncNav();render();}else{S.cat='ultimate';S.page=1;syncNav();render();}">
@@ -482,6 +492,7 @@ function openCard(idx){
         <button class="btn" onclick="copyCmd('Bwish '+this.dataset.n, this)" data-n="${esc(c[1])}">⭐ Copy Bwish</button>
       </div>
       <div class="cmd-chip">Binfo ${esc(c[1])} • Bwish ${esc(c[1])}</div>
+      <p style="font-size:11px;color:var(--mute);margin-top:4px;line-height:1.4">This is a fan-made game. We do not own any of the anime characters or artworks. All rights belong to their respective owners.</p>
     </div>`;
   el("cardModal").showModal();
 }
