@@ -398,12 +398,12 @@ function render(){
   if(S.cat==="rarities"){
     el("viewSub").textContent = "Drop rates, base power ranges, and sell values in Boru2X.";
     const rars = [
-      ["Common", "1★", "60%", "100 – 350", "50 Chakra", "Starter & everyday pulls."],
-      ["Rare", "2★", "25%", "350 – 700", "150 Chakra", "Solid early-game battle cards."],
-      ["Epic", "3★", "10%", "700 – 1,200", "450 Chakra", "Strong fighters & quest crate drops."],
-      ["Legendary", "4★", "4%", "1,200 – 1,800", "1,500 Chakra", "High-power mains & boss crate drops."],
-      ["Mythic", "5★", "1%", "1,600 – 2,500", "8,999 Chakra", "Top-tier pullable anime & Pokémon legends."],
-      ["Ultimate", "👑", "Pity / Rare", "2,400 – 3,500+", "Trade / Market Only", "445+ awakened forms. Cannot be sold via Bsell!"]
+      ["Common", "1★", "69.4%", "100 – 300", "50 Chakra", "Starter & everyday pulls."],
+      ["Rare", "2★", "25%", "300 – 650", "200 Chakra", "Solid early-game battle cards."],
+      ["Epic", "3★", "5%", "650 – 1,000", "2,000 Chakra", "Strong fighters & quest crate drops."],
+      ["Legendary", "4★", "0.5%", "1,000 – 1,600", "3,000 Chakra", "High-power mains & boss crate drops."],
+      ["Mythic", "5★", "0.1%", "1,600 – 2,500", "8,999 Chakra", "Top-tier pullable anime & Pokémon legends."],
+      ["Ultimate", "👑", "Pity (10,000+)", "4,600 – 4,900", "Trade / Market Only", "445+ awakened forms. Cannot be sold via Bsell!"]
     ];
     el("content").innerHTML = `<div class="info-grid">${rars.map(([n,st,dr,pw,sv,ds])=>`
       <div class="glass info-box" onclick="if('${n}'!=='Ultimate'){S.cat='all';S.rarity='${n}';S.page=1;syncNav();render();}else{S.cat='ultimate';S.page=1;syncNav();render();}">
